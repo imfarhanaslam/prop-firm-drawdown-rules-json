@@ -1,0 +1,160 @@
+{
+  "$schema": "https://the5pct.com",
+  "version": "1.0.0",
+  "last_updated": "2026-12-13",
+  "source": "https://the5pct.com",
+  "firms": [
+    {
+      "id": "fundednext-stellar-2step",
+      "firm_name": "FundedNext",
+      "program_name": "Stellar 2-Step",
+      "steps": 2,
+      "phases": [
+        { "phase": 1, "profit_target_pct": 8.0, "min_trading_days": 5, "time_limit_days": null },
+        { "phase": 2, "profit_target_pct": 5.0, "min_trading_days": 5, "time_limit_days": null }
+      ],
+      "daily_loss_limit": {
+        "pct": 5.0,
+        "calculation_basis": "initial_balance",
+        "includes_floating_equity": true,
+        "reset_timezone": "UTC+2",
+        "reset_time": "00:00",
+        "notes": "Fixed 5% of initial account balance per day, measured against floating equity."
+      },
+      "max_overall_drawdown": {
+        "pct": 10.0,
+        "type": "static",
+        "calculation_basis": "initial_balance",
+        "includes_floating_equity": true
+      },
+      "news_trading_allowed": true,
+      "weekend_holding_allowed": true
+    },
+    {
+      "id": "fundingpips-2step-standard",
+      "firm_name": "FundingPips",
+      "program_name": "2-Step Standard",
+      "steps": 2,
+      "phases": [
+        { "phase": 1, "profit_target_pct": 8.0, "min_trading_days": 3, "time_limit_days": null },
+        { "phase": 2, "profit_target_pct": 5.0, "min_trading_days": 3, "time_limit_days": null }
+      ],
+      "daily_loss_limit": {
+        "pct": 5.0,
+        "calculation_basis": "higher_of_opening_balance_or_equity",
+        "includes_floating_equity": true,
+        "reset_timezone": "UTC+2",
+        "reset_time": "00:00",
+        "notes": "5% calculated from the higher of opening balance or opening equity at server midnight."
+      },
+      "max_overall_drawdown": {
+        "pct": 10.0,
+        "type": "static",
+        "calculation_basis": "initial_balance",
+        "includes_floating_equity": true
+      },
+      "news_trading_allowed": true,
+      "weekend_holding_allowed": true
+    },
+    {
+      "id": "fundingpips-2step-flex",
+      "firm_name": "FundingPips",
+      "program_name": "2-Step Flex",
+      "steps": 2,
+      "phases": [
+        { "phase": 1, "profit_target_pct": 10.0, "min_trading_days": 1, "time_limit_days": null },
+        { "phase": 2, "profit_target_pct": 6.0, "min_trading_days": 1, "time_limit_days": null }
+      ],
+      "daily_loss_limit": {
+        "pct": 4.0,
+        "calculation_basis": "higher_of_opening_balance_or_equity",
+        "includes_floating_equity": true,
+        "reset_timezone": "UTC+2",
+        "reset_time": "00:00"
+      },
+      "max_overall_drawdown": {
+        "pct": 12.0,
+        "type": "static",
+        "calculation_basis": "initial_balance",
+        "includes_floating_equity": true
+      },
+      "news_trading_allowed": true,
+      "weekend_holding_allowed": true
+    },
+    {
+      "id": "the5ers-high-stakes-2step",
+      "firm_name": "The5ers",
+      "program_name": "High Stakes 2-Step",
+      "steps": 2,
+      "phases": [
+        { "phase": 1, "profit_target_pct": 8.0, "min_trading_days": 3, "min_daily_profit_pct_for_valid_day": 0.5 },
+        { "phase": 2, "profit_target_pct": 5.0, "min_trading_days": 3, "min_daily_profit_pct_for_valid_day": 0.5 }
+      ],
+      "daily_loss_limit": {
+        "pct": 5.0,
+        "calculation_basis": "higher_of_previous_day_closing_balance_or_equity",
+        "includes_floating_equity": true,
+        "reset_timezone": "UTC+2",
+        "reset_time": "00:00"
+      },
+      "max_overall_drawdown": {
+        "pct": 10.0,
+        "type": "static",
+        "calculation_basis": "initial_balance",
+        "includes_floating_equity": true
+      },
+      "news_trading_allowed": false,
+      "weekend_holding_allowed": true
+    },
+    {
+      "id": "ftmo-2step-standard",
+      "firm_name": "FTMO",
+      "program_name": "2-Step Standard",
+      "steps": 2,
+      "phases": [
+        { "phase": 1, "profit_target_pct": 10.0, "min_trading_days": 4, "time_limit_days": null },
+        { "phase": 2, "profit_target_pct": 5.0, "min_trading_days": 4, "time_limit_days": null }
+      ],
+      "daily_loss_limit": {
+        "pct": 5.0,
+        "calculation_basis": "intraday_highest_equity",
+        "includes_floating_equity": true,
+        "reset_timezone": "Europe/Prague",
+        "reset_time": "00:00",
+        "notes": "Trailing intraday from highest recorded equity during the trading day."
+      },
+      "max_overall_drawdown": {
+        "pct": 10.0,
+        "type": "static",
+        "calculation_basis": "initial_balance",
+        "includes_floating_equity": true
+      },
+      "news_trading_allowed": false,
+      "weekend_holding_allowed": false
+    },
+    {
+      "id": "futures-1step-eod-trailing",
+      "firm_name": "Generic Futures Standard",
+      "program_name": "1-Step EOD Trailing",
+      "steps": 1,
+      "phases": [
+        { "phase": 1, "profit_target_pct": 6.0, "min_trading_days": 2, "time_limit_days": null }
+      ],
+      "daily_loss_limit": {
+        "pct": 2.0,
+        "calculation_basis": "day_start_balance",
+        "includes_floating_equity": true,
+        "reset_timezone": "America/Chicago",
+        "reset_time": "17:00"
+      },
+      "max_overall_drawdown": {
+        "pct": 3.0,
+        "type": "eod_trailing",
+        "trailing_stop_lock_at_initial_balance": true,
+        "includes_floating_equity": false
+      },
+      "news_trading_allowed": true,
+      "weekend_holding_allowed": false
+    }
+  ]
+}
